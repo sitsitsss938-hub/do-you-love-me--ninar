@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>รักเค้ามั้ยย</title>
+<meta name="claude:search" content="A playful love question page in Thai with a cute orange bear. Press the green LOVE button or the red NO button; NO shrinks while LOVE grows, until you say yes and hearts appear. Cream background and a card with a pink dashed border.">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fef5dc;--card:#fff;--ink:#222;--line:#d66bb4;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Mali',sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{width:min(88vw,380px);height:400px;background:var(--card);border:2px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;position:relative}
+#pet{width:150px;height:150px;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+h1{font-size:1.35rem;margin:0;padding:0 12px}
+.row{display:flex;align-items:center;justify-content:center;gap:28px;min-height:110px;width:100%}
+button{border:0;border-radius:99px;cursor:pointer;font:700 1rem sans-serif;transition:all .25s}
+#yes{background:#8cff00;color:#111;font-size:clamp(28px,9vw,50px);box-shadow:0 0 10px #8cff00}
+#no{background:#e83e55;color:#fff;font-size:15px;padding:8px 14px}
+#home{background:none;color:var(--ink);font-size:44px}
+[hidden]{display:none!important}
+.h{position:fixed;bottom:-40px;font-size:26px;animation:up 3s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+#prop{position:absolute;top:36px;right:22%;font-size:40px}
+.done h1{order:-1}
+.card{width:min(92vw,606px);height:auto;aspect-ratio:606/473;min-height:320px;border-radius:24px;gap:10px}
+h1{font-size:clamp(22px,6vw,36px);font-weight:600}
+.row{justify-content:space-between;width:88%;gap:8px;min-height:120px}
+button{font-family:'Mali',sans-serif}
+#yes{background:#7fff00;color:#000;box-shadow:none;padding:.35em 1em;font-weight:600}
+#no{background:#f25252;color:#000;font-size:clamp(16px,4.5vw,28px);padding:.45em .6em;border-radius:22px;margin-right:12%}
+#pet{width:min(36vw,170px);height:min(36vw,170px)}
+#pet{height:min(42vw,195px)}
+.paw{animation:paw .6s ease-in-out infinite alternate}
+@keyframes paw{to{transform:translateY(-4px)}}
+.done #pet{animation:jump .6s ease-in-out infinite}
+@keyframes jump{50%{transform:translateY(-14px) scale(1.06)}}
+#yes{transition:none}
+</style>
+</head>
+<body>
+<main class="card">
+<svg id="pet" viewBox="0 0 120 142" overflow="visible" aria-label="ໝີໜ້າຮັກ">
+<g fill="#f2a356" stroke="#8a5226" stroke-width="3"><ellipse cx="40" cy="132" rx="15" ry="9"/><ellipse cx="80" cy="132" rx="15" ry="9"/><ellipse cx="60" cy="112" rx="33" ry="27"/></g><ellipse cx="60" cy="118" rx="19" ry="17" fill="#fff1dc"/>
+<g fill="#f2a356" stroke="#8a5226" stroke-width="3"><circle cx="27" cy="27" r="18"/><circle cx="93" cy="27" r="18"/><ellipse cx="60" cy="66" rx="50" ry="46"/></g>
+<g fill="#ffd3b0"><circle cx="27" cy="27" r="9"/><circle cx="93" cy="27" r="9"/></g>
+<ellipse cx="60" cy="79" rx="22" ry="17" fill="#fff1dc"/>
+<circle cx="27" cy="76" r="8" fill="#ff8fa3"/><circle cx="93" cy="76" r="8" fill="#ff8fa3"/>
+<g id="face" stroke="#3a2a10" stroke-width="4" stroke-linecap="round" fill="none"></g>
+<ellipse cx="60" cy="72" rx="7" ry="5" fill="#4a2c17"/>
+<path d="M60 77v5q-5 6-10 1M60 82q5 6 10 1" fill="none" stroke="#4a2c17" stroke-width="3" stroke-linecap="round"/>
+<text id="prop" x="60" y="131" font-size="34" text-anchor="middle">💌</text>
+<g class="paw" fill="#f2a356" stroke="#8a5226" stroke-width="3"><circle cx="36" cy="116" r="10"/><circle cx="84" cy="116" r="10"/></g>
+</svg>
+<h1 id="text">รักเค้ามั้ยย</h1>
+<div class="row" id="ask"><button id="yes">LOVE</button><button id="no">NO</button></div>
+<button id="home" aria-label="ກັບໜ້າທຳອິດ" hidden>⌂</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const dot='<circle cx="43" cy="59" r="4" fill="#3a2a10"/><circle cx="77" cy="59" r="4" fill="#3a2a10"/>';
+const faces={plead:'<circle cx="43" cy="59" r="7" fill="#3a2a10" stroke="none"/><circle cx="45" cy="56" r="3" fill="#fff" stroke="none"/><circle cx="41" cy="62" r="1.5" fill="#fff" stroke="none"/><circle cx="77" cy="59" r="7" fill="#3a2a10" stroke="none"/><circle cx="79" cy="56" r="3" fill="#fff" stroke="none"/><circle cx="75" cy="62" r="1.5" fill="#fff" stroke="none"/>',normal:dot,
+sad:'<path d="M36 61q7-7 14 0M70 61q7-7 14 0"/>',
+cry:'<path d="M36 57l13 4M84 57l-13 4"/><path d="M41 66v24M79 66v24" stroke="#4bb8ff" stroke-width="7"/>',
+happy:'<path d="M36 62q7-10 14 0M70 62q7-10 14 0"/>'};
+const steps=[['normal','✏️'],['happy','💌'],['sad','💦'],['happy','❤️'],['cry','💔'],['plead','🙏']];
+let n=0,timer,loop;
+const face=f=>$('face').innerHTML=faces[f];
+function size(){
+ $('yes').style.fontSize=`calc(clamp(28px,9vw,50px) + ${Math.min(n*4,24)}px)`;
+ const no=$('no');
+ if(!n){no.style.cssText='';return}
+ const y=$('yes').getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight;
+ let x,t,i=0;
+ do{x=12+Math.random()*(innerWidth-w-24);t=60+Math.random()*(innerHeight-h-120)}
+ while(++i<40&&x<y.right+20&&x+w>y.left-20&&t<y.bottom+20&&t+h>y.top-20);
+ Object.assign(no.style,{position:'fixed',left:x+'px',top:t+'px',margin:0,zIndex:5});
+}
+$('no').onclick=()=>{const s=steps[n%steps.length];$('text').textContent=['แน่ใจหรอ 🥺','คิดใหม่อีกทีน้า','เค้าเสียใจนะ 💔','อย่ากด NO เลยน้า 😢','จะไม่รักเค้าจริงหรอ','กด LOVE เถอะน้าาา'][n%6];n++;face(s[0]);$('prop').textContent=s[1];size()};
+function heart(){const h=document.createElement('span');h.className='h';h.textContent=['❤️','💕','💖'][Math.random()*3|0];h.style.left=Math.random()*95+'vw';document.body.append(h);setTimeout(()=>h.remove(),3100)}
+const win=['❤️','💖','💕'];
+$('yes').onclick=()=>{face('plead');let i=0;$('prop').textContent=win[0];loop=setInterval(()=>$('prop').textContent=win[++i%3],900);
+$('text').textContent='เย้ๆๆ เค้าก็รักเธอมากกๆ';document.querySelector('.card').classList.add('done');$('ask').hidden=true;$('home').hidden=false;timer=setInterval(heart,220)};
+$('home').onclick=()=>{clearInterval(timer);clearInterval(loop);n=0;size();face('normal');$('prop').textContent='💌';$('text').textContent='รักเค้ามั้ยย';document.querySelector('.card').classList.remove('done');$('ask').hidden=false;$('home').hidden=true};
+face('normal');
+</script>
+</body>
+</html>
